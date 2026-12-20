@@ -1,0 +1,88 @@
+
+{
+  "student": {
+    "id": "OED-ATM-PH-102",
+    "name": "Student Two",
+    "grade": "A+",
+    "school": "Sample School",
+    "enrollmentDate": "2026-11-01",
+    "programme": "Mathematics Learning Programme",
+    "courseLevel": "Intermediate",
+    "trainer": "Sample Trainer",
+    "status": "Active"
+  },
+  "report": {
+    "title": "Student Learning Progress Report",
+    "period": "November 2026",
+    "generatedDate": "2026-12-12",
+    "overallProgress": 100,
+    "attendance": {
+      "totalClasses": 11,
+      "attended": 11,
+      "missed": 0
+    },
+    "performance": {
+      "averageScore": 97,
+      "grade": "A+",
+      "rating": "Excellent"
+    },
+    "modules": [
+      {
+        "name": "Ratio, Proportion & Percentages",
+        "progress": 100,
+        "status": "Completed",
+        "score": 97
+      }
+    ],
+    "assessments": [
+      {
+        "name": "Homework Set 1: Ratio, Proportion & Percentages",
+        "date": "2026-11-23",
+        "score": 13,
+        "maximum": 13
+      },
+      {
+        "name": "Homework Set 2: Ratio, Proportion & Percentages",
+        "date": "2026-11-24",
+        "score": 12,
+        "maximum": 13
+      },
+      {
+        "name": "Homework Set 3: Ratio, Proportion & Percentages",
+        "date": "2026-11-25",
+        "score": 12,
+        "maximum": 12
+      }
+    ],
+    "strengths": [
+      "Strong mastery of successive percentage increases, decreases, and net discount calculations",
+      "Accurate algebraic modeling of mixture replacement and concentration problems",
+      "Ability to identify inconsistent problem statements with no valid whole-number or positive solutions",
+      "Consistent step-by-step working across all three homework sets (37/38 overall)"
+    ],
+    "improvements": [
+      "Double-check intermediate decimal subtraction steps (e.g., 80.75x - 44.4125x = 36.3375x in Homework 24-11-2026 Q2)",
+      "Verify intermediate complementary quantities during multi-stage mixture replacements (Homework 25-11-2026 Q1)"
+    ],
+    "trainerRemarks": "Student Two maintained 100% attendance (11/11 classes) in November 2026 and demonstrated strong analytical and problem-solving skills across three comprehensive assignments on Ratio, Proportion & Percentages, scoring 37 out of 38 (97.4%). Minor arithmetic attention on multi-digit decimal subtraction will ensure 100% precision.",
+    "nextSteps": [
+      "Review the decimal subtraction step in Homework 24-11-2026 Question 2",
+      "Advance to Profit, Loss, Simple & Compound Interest applications"
+    ]
+  },
+  "certificate": {
+    "eligible": true,
+    "certificateId": "ATM-PH-2026-102",
+    "title": "Monthly Mathematics Achievement Certificate",
+    "course": "Mathematics Learning Programme",
+    "level": "Intermediate",
+    "result": "Passed with Distinction",
+    "grade": "A+",
+    "score": 97,
+    "completionDate": "2026-11-25",
+    "issueDate": "2026-12-12",
+    "evaluator": "Sample Trainer",
+    "evaluatorTitle": "Academic Evaluator"
+  }
+}
+

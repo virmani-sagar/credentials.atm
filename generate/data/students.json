@@ -1,0 +1,23 @@
+
+{
+  "organisation": "ATM",
+  "poweredBy": "openEd Labs",
+  "students": [
+    {
+      "id": "OED-ATM-PH-101",
+      "name": "Student One",
+      "file": "student-101.json"
+    },
+    {
+      "id": "OED-ATM-PH-102",
+      "name": "Student Two",
+      "file": "student-102.json"
+    },
+    {
+      "id": "OED-ATM-PH-103",
+      "name": "Student Three",
+      "file": "student-103.json"
+    }
+  ]
+}
+

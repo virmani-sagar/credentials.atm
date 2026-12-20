@@ -1,0 +1,1592 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0E8FB6">
+<title>Student Reports & Certification | ATM</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Jost:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --primary:#0E8FB6;
+ --primary-dark:#08799c;
+ --accent:#0D5EF4;
+ --accent-light:#eaf1ff;
+ --ink:#172b45;
+ --muted:#718096;
+ --line:#e5edf4;
+ --bg:#f5f8fc;
+ --white:#fff;
+ --green:#168451;
+ --orange:#f29c38;
+ --red:#dc5151;
+ --shadow:0 8px 30px rgba(20,55,90,.06);
+ --radius:14px;
+}
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--ink);
+ font:15px/1.6 'Jost',sans-serif;
+}
+
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+
+/* HEADER */
+
+.top-strip{
+ background:#092d49;
+ color:#d8e9f4;
+ padding:8px 5%;
+ font-size:12px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+}
+
+.top-strip span{opacity:.9}
+
+header{
+ background:white;
+ padding:0 5%;
+ min-height:82px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid var(--line);
+ position:relative;
+ z-index:5;
+}
+
+.brand{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+
+.brand-mark{
+ width:48px;
+ height:48px;
+ border-radius:13px;
+ background:var(--primary);
+ color:white;
+ display:grid;
+ place-items:center;
+ font-size:23px;
+ font-weight:800;
+ font-family:'Baloo 2',sans-serif;
+ box-shadow:0 5px 15px #0e8fb633;
+}
+
+.brand-name{
+ font-family:'Baloo 2',sans-serif;
+ font-size:27px;
+ font-weight:800;
+ color:#14344f;
+ line-height:1;
+}
+
+.brand-name small{
+ display:block;
+ font:600 10px 'Jost',sans-serif;
+ letter-spacing:2px;
+ color:var(--primary);
+ margin-top:4px;
+}
+
+.header-right{
+ display:flex;
+ align-items:center;
+ gap:14px;
+}
+
+.header-label{
+ font-size:13px;
+ color:var(--muted);
+ font-weight:600;
+}
+
+.header-icon{
+ width:42px;
+ height:42px;
+ border-radius:50%;
+ background:#eaf7fb;
+ color:var(--primary);
+ display:grid;
+ place-items:center;
+ font-size:18px;
+}
+
+/* MAIN */
+
+main{
+ max-width:1320px;
+ margin:35px auto;
+ padding:0 24px 60px;
+}
+
+.page-heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:20px;
+ margin-bottom:28px;
+ flex-wrap:wrap;
+}
+
+.eyebrow{
+ color:var(--primary);
+ text-transform:uppercase;
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:2px;
+ margin-bottom:4px;
+}
+
+h1,h2,h3{font-family:'Baloo 2',sans-serif}
+
+h1{
+ font-size:34px;
+ line-height:1.2;
+ margin:0;
+ color:#15334d;
+ font-weight:800;
+}
+
+.page-heading p{
+ color:var(--muted);
+ margin:5px 0 0;
+ font-size:14px;
+}
+
+.heading-tag{
+ background:#e9f7fb;
+ color:var(--primary-dark);
+ padding:10px 17px;
+ border-radius:30px;
+ font-size:12px;
+ font-weight:700;
+}
+
+/* PANELS */
+
+.panel{
+ background:white;
+ border:1px solid var(--line);
+ border-radius:var(--radius);
+ padding:25px;
+ margin-bottom:22px;
+ box-shadow:var(--shadow);
+}
+
+.panel-heading{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ margin-bottom:20px;
+}
+
+.panel h2{
+ color:#173954;
+ font-size:21px;
+ font-weight:700;
+ margin:0;
+}
+
+.panel-heading small{
+ color:var(--muted);
+ font-size:12px;
+}
+
+/* CONTROLS */
+
+.controls{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:20px;
+ align-items:end;
+}
+
+label{
+ display:block;
+ color:#63758a;
+ font-size:11px;
+ font-weight:800;
+ text-transform:uppercase;
+ margin-bottom:7px;
+ letter-spacing:.7px;
+}
+
+select,input{
+ width:100%;
+ padding:12px 14px;
+ border:1px solid #dce6ef;
+ border-radius:8px;
+ font-size:14px;
+ color:var(--ink);
+ background:white;
+ outline:none;
+ transition:.2s;
+}
+
+select:focus,input:focus{
+ border-color:var(--primary);
+ box-shadow:0 0 0 3px #0e8fb61a;
+}
+
+/* BUTTONS */
+
+button{
+ background:var(--primary);
+ color:white;
+ border:0;
+ padding:12px 19px;
+ border-radius:8px;
+ font-weight:700;
+ font-size:13px;
+ transition:.2s;
+}
+
+button:hover{
+ background:var(--primary-dark);
+ transform:translateY(-1px);
+}
+
+button.secondary{
+ background:var(--accent-light);
+ color:var(--accent);
+}
+
+button.secondary:hover{background:#dce8ff}
+
+button:disabled{
+ opacity:.4;
+ cursor:not-allowed;
+ transform:none;
+}
+
+.actions{
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-top:20px;
+}
+
+.actions button{min-height:43px}
+
+/* DASHBOARD */
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:16px;
+}
+
+.stat{
+ background:#f8fbfe;
+ border:1px solid #e6eef5;
+ padding:19px;
+ border-radius:11px;
+ position:relative;
+ overflow:hidden;
+}
+
+.stat:after{
+ content:"";
+ position:absolute;
+ right:-17px;
+ bottom:-22px;
+ width:70px;
+ height:70px;
+ border-radius:50%;
+ background:#0e8fb60c;
+}
+
+.stat span{
+ display:block;
+ font-size:12px;
+ font-weight:600;
+ color:var(--muted);
+}
+
+.stat strong{
+ display:block;
+ font-family:'Baloo 2',sans-serif;
+ font-size:31px;
+ line-height:1.4;
+ color:var(--primary-dark);
+ margin-top:5px;
+}
+
+.progress{
+ height:10px;
+ background:#e8eff5;
+ border-radius:20px;
+ overflow:hidden;
+ margin-top:12px;
+}
+
+.progress div{
+ height:100%;
+ background:linear-gradient(90deg,var(--primary),var(--accent));
+ border-radius:20px;
+ transition:width .4s;
+}
+
+/* PROFILE GRID */
+
+.two-col{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:22px;
+}
+
+.profile-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:23px;
+}
+
+.profile-item{padding:4px 0}
+
+.profile-item strong{
+ font-size:15px;
+ color:#203e59;
+}
+
+/* TABLES */
+
+.table-wrap{
+ width:100%;
+ overflow-x:auto;
+}
+
+table{
+ width:100%;
+ border-collapse:collapse;
+ margin-top:10px;
+ min-width:520px;
+}
+
+th{
+ text-align:left;
+ background:#eff8fb;
+ color:#24516b;
+ padding:13px 14px;
+ font-size:11px;
+ text-transform:uppercase;
+ font-weight:800;
+ letter-spacing:.4px;
+}
+
+td{
+ border-bottom:1px solid var(--line);
+ padding:13px 14px;
+ font-size:13px;
+ color:#41546a;
+}
+
+tbody tr:hover{background:#f9fcff}
+
+.tag{
+ display:inline-block;
+ background:#eaf3ff;
+ color:var(--accent);
+ padding:5px 10px;
+ border-radius:30px;
+ font-size:10px;
+ font-weight:800;
+}
+
+.tag.green{
+ background:#e7f7ee;
+ color:var(--green);
+}
+
+/* LISTS */
+
+ul{
+ padding-left:20px;
+ margin:10px 0;
+}
+
+li{
+ margin-bottom:8px;
+ font-size:13px;
+ color:#50647a;
+}
+
+.section-title{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ margin:23px 0 13px;
+}
+
+.section-title:before{
+ content:"";
+ width:4px;
+ height:20px;
+ border-radius:5px;
+ background:var(--primary);
+}
+
+.section-title h2{
+ margin:0;
+ font-size:19px;
+}
+
+.notice{
+ background:#fff8eb;
+ color:#855b13;
+ border:1px solid #f3e2bd;
+ padding:14px;
+ border-radius:9px;
+ font-size:13px;
+}
+
+.error{
+ color:#b42318;
+ font-size:13px;
+ margin-top:10px;
+}
+
+/* DOCUMENTS */
+
+.document{
+ display:none;
+ background:white;
+ color:#172b45;
+ padding:38px;
+ border:1px solid var(--line);
+ border-radius:12px;
+ margin-top:25px;
+ box-shadow:var(--shadow);
+}
+
+.document.show{display:block}
+
+.doc-head{
+ text-align:center;
+ border-bottom:2px solid var(--primary);
+ padding-bottom:22px;
+ margin-bottom:25px;
+}
+
+.doc-brand{
+ font-family:'Baloo 2',sans-serif;
+ font-size:34px;
+ font-weight:800;
+ color:var(--primary-dark);
+}
+
+.doc-brand small{
+ display:block;
+ font:700 10px 'Jost',sans-serif;
+ letter-spacing:3px;
+ color:var(--muted);
+}
+
+.doc-title{
+ color:#173954;
+ font-family:'Baloo 2',sans-serif;
+ font-size:27px;
+ font-weight:800;
+ margin:15px 0 5px;
+}
+
+.doc-subtitle{
+ font-size:13px;
+ color:var(--muted);
+}
+
+.document .stats{margin:20px 0}
+.document .stat strong{font-size:25px}
+
+.doc-footer{
+ border-top:1px solid var(--line);
+ padding-top:14px;
+ margin-top:30px;
+ display:flex;
+ justify-content:space-between;
+ gap:15px;
+ font-size:11px;
+ color:var(--muted);
+}
+
+/* CERTIFICATE */
+
+.certificate{
+ min-height:700px;
+ border:9px double #a9cde0;
+ padding:55px 35px;
+ text-align:center;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ position:relative;
+}
+
+.certificate:before{
+ content:"";
+ position:absolute;
+ inset:8px;
+ border:1px solid #d5e7f0;
+ pointer-events:none;
+}
+
+.certificate .doc-brand{font-size:39px}
+
+.certificate .doc-title{
+ font-family:Georgia,serif;
+ font-size:35px;
+ letter-spacing:1px;
+ color:#124a68;
+ margin:30px 0 15px;
+}
+
+.certificate .student-name{
+ font-family:Georgia,serif;
+ font-size:34px;
+ font-weight:bold;
+ color:#0a5678;
+ border-bottom:2px solid #a9cde0;
+ display:inline-block;
+ padding:12px 35px;
+ margin:20px auto;
+}
+
+.certificate .course-name{
+ font-size:21px;
+ color:var(--primary-dark);
+ font-weight:800;
+ margin:18px 0;
+}
+
+.certificate .achievement{
+ font-size:15px;
+ margin:20px 0;
+ line-height:2;
+}
+
+.certificate .cert-meta{
+ display:flex;
+ justify-content:space-around;
+ margin-top:50px;
+ gap:20px;
+ font-size:12px;
+}
+
+.certificate .doc-footer{margin-top:50px}
+
+/* FOOTER */
+
+footer{
+ background:#092d49;
+ color:#d4e5ef;
+ padding:25px 5%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:15px;
+ font-size:12px;
+}
+
+footer strong{
+ color:white;
+ font-family:'Baloo 2',sans-serif;
+ font-size:17px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .profile-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:700px){
+ .top-strip{padding:8px 18px}
+ header{padding:12px 18px;min-height:70px}
+ .header-label{display:none}
+ main{margin:22px auto;padding:0 14px 35px}
+ h1{font-size:27px}
+ .controls,.two-col{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr 1fr;gap:10px}
+ .profile-grid{grid-template-columns:1fr 1fr;gap:15px}
+ .panel{padding:18px}
+ .stat{padding:14px}
+ .stat strong{font-size:25px}
+ .document{padding:18px}
+ .certificate{padding:25px 15px;min-height:550px}
+ .certificate .student-name{font-size:23px}
+ .certificate .doc-title{font-size:26px}
+ .certificate .cert-meta{flex-direction:column;margin-top:25px}
+ .doc-footer{flex-direction:column}
+ footer{padding:22px}
+}
+
+
+/* BRAND ATTRIBUTION AND CERTIFICATE WEBSITE REFERENCES */
+.powered-by{
+ font-family:'Jost',sans-serif;
+ font-size:12px;
+ font-weight:500;
+ letter-spacing:.5px;
+ color:#718096;
+ margin-top:5px;
+}
+.powered-by strong{color:#0E8FB6;font-weight:800}
+
+.certificate-footer{
+ display:flex;
+ justify-content:space-between;
+ align-items:flex-end;
+ gap:20px;
+ text-align:center;
+}
+.certificate-footer>div{
+ display:flex;
+ flex-direction:column;
+ gap:3px;
+}
+.certificate-footer strong{color:#124a68;font-size:13px}
+.certificate-footer span{font-size:10px}
+.certificate-footer a{
+ color:#0E8FB6;
+ font-size:10px;
+ text-decoration:none;
+}
+.certificate-tagline{color:#718096;font-size:10px}
+
+/* PRINT SETTINGS */
+
+@media print{
+
+ /* Default page setup for the progress report */
+ @page{
+  size:A4 portrait;
+  margin:12mm;
+ }
+
+ /* Separate landscape page setup for the certificate */
+ @page certificatePage{
+  size:A4 landscape;
+  margin:8mm;
+ }
+
+ html,body{
+  background:#fff!important;
+  margin:0!important;
+  padding:0!important;
+ }
+
+ body{
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+ }
+
+ header,footer,.top-strip,.no-print,
+ main>.page-heading{
+  display:none!important;
+ }
+
+ main{
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+ }
+
+ .panel{display:none!important}
+
+ .document{
+  display:none!important;
+  width:100%!important;
+  border:0!important;
+  border-radius:0!important;
+  padding:0!important;
+  margin:0!important;
+  box-shadow:none!important;
+ }
+
+ .document.printing{display:block!important}
+
+ /* Progress report remains A4 portrait */
+ #progressDocument.printing{
+  page:auto;
+  width:100%!important;
+ }
+
+ /* Certificate is constrained to one A4 landscape sheet */
+ #certificateDocument.printing{
+  page:certificatePage;
+  width:281mm!important;
+  height:194mm!important;
+  min-height:194mm!important;
+  max-height:194mm!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  break-inside:avoid!important;
+  page-break-inside:avoid!important;
+ }
+
+ #certificateDocument .certificate{
+  width:281mm!important;
+  height:194mm!important;
+  min-height:0!important;
+  max-height:194mm!important;
+  margin:0!important;
+  padding:9mm 12mm!important;
+  border:7px double #a9cde0!important;
+  overflow:hidden!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:space-between!important;
+  break-inside:avoid!important;
+  page-break-inside:avoid!important;
+ }
+
+ #certificateDocument .certificate:before{inset:5px!important}
+
+ #certificateDocument .doc-brand{
+  font-size:27px!important;
+  line-height:1.1!important;
+ }
+
+ #certificateDocument .doc-brand small{
+  font-size:8px!important;
+  letter-spacing:2px!important;
+ }
+
+ #certificateDocument .doc-title{
+  font-size:25px!important;
+  line-height:1.15!important;
+  margin:7mm 0 3mm!important;
+ }
+
+ #certificateDocument .certificate p{
+  font-size:11px!important;
+  line-height:1.35!important;
+  margin:2mm 0!important;
+ }
+
+ #certificateDocument .student-name{
+  font-size:27px!important;
+  line-height:1.15!important;
+  padding:3mm 12mm!important;
+  margin:3mm auto!important;
+ }
+
+ #certificateDocument .course-name{
+  font-size:16px!important;
+  line-height:1.2!important;
+  margin:3mm 0!important;
+ }
+
+ #certificateDocument .achievement{
+  font-size:12px!important;
+  line-height:1.5!important;
+  margin:3mm 0!important;
+ }
+
+ #certificateDocument .cert-meta{
+  margin:5mm 0 0!important;
+  gap:8mm!important;
+  font-size:9px!important;
+  line-height:1.35!important;
+ }
+
+ #certificateDocument .doc-footer{
+  margin:4mm 0 0!important;
+  padding-top:2mm!important;
+  font-size:8px!important;
+ }
+
+ table{break-inside:auto}
+ tr{break-inside:avoid}
+
+ #certificateDocument .powered-by{
+  font-size:9px!important;
+  margin-top:2px!important;
+ }
+ #certificateDocument .certificate-footer{
+  margin-top:3mm!important;
+  padding-top:2mm!important;
+  gap:5mm!important;
+ }
+ #certificateDocument .certificate-footer strong{font-size:9px!important}
+ #certificateDocument .certificate-footer span,
+ #certificateDocument .certificate-footer a,
+ #certificateDocument .certificate-tagline{font-size:7px!important}
+ #certificateDocument .certificate-footer a{
+  color:#08799c!important;
+  text-decoration:none!important;
+ }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="top-strip">
+ <span>Welcome to Any Time Mentor</span>
+ <span>Student Academic Records & Certification</span>
+</div>
+
+<header>
+ <div class="brand">
+  <div class="brand-mark">ATM</div>
+  <div class="brand-name">
+   ATM
+   <small>ANY TIME MENTOR</small>
+  </div>
+ </div>
+
+ <div class="header-right">
+  <span class="header-label">Academic Management Portal</span>
+  <div class="header-icon">✦</div>
+ </div>
+</header>
+
+<main>
+
+<div class="page-heading">
+ <div>
+  <div class="eyebrow">Academic Management</div>
+  <h1>Student Academic Records</h1>
+  <p>Monitor learning progress, review performance and generate achievement certificates.</p>
+ </div>
+ <div class="heading-tag">ATM · Student Portal</div>
+</div>
+
+<section class="panel no-print">
+
+ <div class="panel-heading">
+  <h2>Student Selection</h2>
+  <small>Access individual academic records</small>
+ </div>
+
+ <div class="controls">
+  <div>
+   <label>Select Student</label>
+   <select id="studentSelect">
+    <option value="">Loading students...</option>
+   </select>
+  </div>
+
+  <div>
+   <label>Student ID</label>
+   <input id="studentId" readonly placeholder="Select a student">
+  </div>
+ </div>
+
+ <div class="actions">
+  <button onclick="showDocument('report')" id="reportBtn" disabled>
+   Generate Progress Report
+  </button>
+
+  <button onclick="showDocument('certificate')" id="certBtn" disabled>
+   Generate Certificate
+  </button>
+
+  <button class="secondary" onclick="downloadStudentJSON()" id="jsonBtn" disabled>
+   Download Student JSON
+  </button>
+ </div>
+
+ <div id="message"></div>
+</section>
+
+<div id="dashboard" style="display:none">
+
+ <section class="panel">
+  <div class="panel-heading">
+   <h2>Student Overview</h2>
+   <small>Personal and enrollment information</small>
+  </div>
+
+  <div class="profile-grid">
+   <div class="profile-item">
+    <label>Student Name</label>
+    <strong id="name"></strong>
+   </div>
+
+   <div class="profile-item">
+    <label>Programme</label>
+    <strong id="programme"></strong>
+   </div>
+
+   <div class="profile-item">
+    <label>Grade</label>
+    <strong id="grade"></strong>
+   </div>
+
+   <div class="profile-item">
+    <label>Trainer</label>
+    <strong id="trainer"></strong>
+   </div>
+
+   <div class="profile-item">
+    <label>Enrollment Date</label>
+    <strong id="enrollment"></strong>
+   </div>
+
+   <div class="profile-item">
+    <label>Status</label>
+    <strong id="status"></strong>
+   </div>
+  </div>
+ </section>
+
+ <section class="panel">
+  <div class="panel-heading">
+   <h2>Learning Performance</h2>
+   <small>Academic performance overview</small>
+  </div>
+
+  <div class="stats">
+   <div class="stat">
+    <span>Overall Progress</span>
+    <strong id="progressValue">0%</strong>
+   </div>
+
+   <div class="stat">
+    <span>Average Score</span>
+    <strong id="averageScore">0%</strong>
+   </div>
+
+   <div class="stat">
+    <span>Attendance</span>
+    <strong id="attendance">0%</strong>
+   </div>
+
+   <div class="stat">
+    <span>Performance Grade</span>
+    <strong id="gradeValue">-</strong>
+   </div>
+  </div>
+
+  <div style="margin-top:22px">
+   <label>Overall Learning Progress</label>
+   <div class="progress">
+    <div id="overallBar"></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="panel">
+  <div class="panel-heading">
+   <h2>Module-wise Progress</h2>
+   <small>Learning milestones</small>
+  </div>
+
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Module</th>
+      <th>Progress</th>
+      <th>Status</th>
+      <th>Score</th>
+     </tr>
+    </thead>
+    <tbody id="modulesBody"></tbody>
+   </table>
+  </div>
+ </section>
+
+ <section class="panel">
+  <div class="panel-heading">
+   <h2>Assessment History</h2>
+   <small>Previous assessment records</small>
+  </div>
+
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Assessment</th>
+      <th>Date</th>
+      <th>Score</th>
+      <th>Percentage</th>
+     </tr>
+    </thead>
+    <tbody id="assessmentBody"></tbody>
+   </table>
+  </div>
+ </section>
+
+ <section class="panel">
+
+  <div class="two-col">
+   <div>
+    <div class="section-title">
+     <h2>Strengths</h2>
+    </div>
+    <ul id="strengths"></ul>
+   </div>
+
+   <div>
+    <div class="section-title">
+     <h2>Areas for Improvement</h2>
+    </div>
+    <ul id="improvements"></ul>
+   </div>
+  </div>
+
+  <div class="section-title">
+   <h2>Trainer Remarks</h2>
+  </div>
+
+  <p id="remarks"></p>
+
+  <div class="section-title">
+   <h2>Recommended Next Steps</h2>
+  </div>
+
+  <ul id="nextSteps"></ul>
+ </section>
+
+ <section class="panel">
+  <div class="panel-heading">
+   <h2>Certification Status</h2>
+   <small>Achievement recognition</small>
+  </div>
+
+  <p id="certificateStatus"></p>
+  <p class="muted" id="certificateDetails"></p>
+ </section>
+
+</div>
+
+<!-- PROGRESS REPORT -->
+
+<section class="document" id="progressDocument">
+
+ <div class="doc-head">
+  <div class="doc-brand">
+   ATM
+   <small>ANY TIME MENTOR</small>
+   <div class="powered-by">Powered by <strong>openEd Labs</strong></div>
+  </div>
+
+  <div class="doc-title">STUDENT PROGRESS REPORT</div>
+  <div class="doc-subtitle" id="reportPeriod"></div>
+ </div>
+
+ <div class="two-col">
+  <div><label>Student Name</label><strong id="rName"></strong></div>
+  <div><label>Student ID</label><strong id="rId"></strong></div>
+  <div><label>Grade</label><strong id="rGrade"></strong></div>
+  <div><label>Programme</label><strong id="rProgramme"></strong></div>
+  <div><label>Trainer</label><strong id="rTrainer"></strong></div>
+  <div><label>Enrollment Date</label><strong id="rEnrollment"></strong></div>
+ </div>
+
+ <div class="section-title"><h2>1. Learning Performance</h2></div>
+
+ <div class="stats">
+  <div class="stat"><span>Overall Progress</span><strong id="rProgress"></strong></div>
+  <div class="stat"><span>Average Score</span><strong id="rAverage"></strong></div>
+  <div class="stat"><span>Attendance</span><strong id="rAttendance"></strong></div>
+  <div class="stat"><span>Grade</span><strong id="rGradeValue"></strong></div>
+ </div>
+
+ <div class="section-title"><h2>2. Module-wise Progress</h2></div>
+
+ <div class="table-wrap">
+  <table>
+   <thead>
+    <tr><th>Module</th><th>Progress</th><th>Status</th><th>Score</th></tr>
+   </thead>
+   <tbody id="rModules"></tbody>
+  </table>
+ </div>
+
+ <div class="section-title"><h2>3. Assessment Results</h2></div>
+
+ <div class="table-wrap">
+  <table>
+   <thead>
+    <tr><th>Assessment</th><th>Date</th><th>Score</th><th>Percentage</th></tr>
+   </thead>
+   <tbody id="rAssessments"></tbody>
+  </table>
+ </div>
+
+ <div class="two-col">
+  <div>
+   <div class="section-title"><h2>4. Strengths</h2></div>
+   <ul id="rStrengths"></ul>
+  </div>
+
+  <div>
+   <div class="section-title"><h2>5. Areas for Improvement</h2></div>
+   <ul id="rImprovements"></ul>
+  </div>
+ </div>
+
+ <div class="section-title"><h2>6. Trainer's Remarks</h2></div>
+ <p id="rRemarks"></p>
+
+ <div class="section-title"><h2>7. Recommended Next Steps</h2></div>
+ <ul id="rNextSteps"></ul>
+
+ <div class="doc-footer">
+  <span id="rFooter"></span>
+  <span>ATM · Any Time Mentor</span>
+ </div>
+</section>
+
+
+<!-- CERTIFICATE -->
+
+<section class="document" id="certificateDocument">
+
+ <div class="certificate">
+
+  <div class="doc-brand">
+   ATM
+   <small>ANY TIME MENTOR</small>
+   <div class="powered-by">Powered by <strong>openEd Labs</strong></div>
+  </div>
+
+  <div class="doc-title" id="cTitle">
+   Monthly Mathematics Achievement Certificate
+  </div>
+
+  <p>This certificate is proudly presented to</p>
+
+  <div class="student-name" id="cName"></div>
+
+  <p>for participating in the monthly mathematics assessment</p>
+
+  <div class="course-name" id="cCourse"></div>
+
+  <p id="cLevel"></p>
+
+  <div class="achievement">
+   <strong id="cResult"></strong><br>
+   Grade: <strong id="cGrade"></strong>
+   <span id="cScore"></span>
+  </div>
+
+  <p>
+   In recognition of the student's performance, dedication
+   and progress in mathematics during the monthly assessment.
+  </p>
+
+  <div class="cert-meta">
+   <div>
+    <strong id="cDate"></strong><br>
+    Assessment Month
+   </div>
+
+   <div>
+    <strong id="cId"></strong><br>
+    Certificate ID
+   </div>
+
+   <div>
+    <strong id="cEvaluator"></strong><br>
+    <span id="cEvaluatorTitle"></span>
+   </div>
+  </div>
+
+  <div class="doc-footer certificate-footer">
+   <div class="certificate-brand">
+    <strong>ATM</strong>
+    <span>Any Time Mentor</span>
+    <a href="https://atm.eduspace.work" target="_blank" rel="noopener noreferrer">atm.eduspace.work</a>
+   </div>
+
+   <div class="certificate-powered">
+    <span>Technology Partner</span>
+    <strong>openEd Labs</strong>
+    <a href="https://openedlabs.eduspace.work" target="_blank" rel="noopener noreferrer">openedlabs.eduspace.work</a>
+   </div>
+
+   <div class="certificate-tagline">Learn. Grow. Achieve.</div>
+  </div>
+
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div>
+  <strong>ATM · Any Time Mentor</strong><br>
+  Student Academic Records & Certification
+ </div>
+ <div>Supporting learning and academic excellence.</div>
+</footer>
+
+<script>
+const DATA_INDEX="data/students.json";
+const STUDENT_DIRECTORY="data/students/";
+
+let directory=[];
+let currentStudent=null;
+let currentFile=null;
+
+const $=id=>document.getElementById(id);
+
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function dateFormat(value){
+ if(!value)return "-";
+ const d=new Date(value+"T00:00:00");
+ if(isNaN(d))return value;
+ return d.toLocaleDateString("en-IN",{
+  day:"2-digit",month:"short",year:"numeric"
+ });
+}
+
+function listHTML(items){
+ if(!Array.isArray(items)||!items.length){
+  return "<li>Not provided</li>";
+ }
+ return items.map(x=>"<li>"+safe(x)+"</li>").join("");
+}
+
+function rowsModules(modules){
+ if(!Array.isArray(modules)||!modules.length){
+  return "<tr><td colspan='4'>No module data available.</td></tr>";
+ }
+
+ return modules.map(m=>`
+  <tr>
+   <td>${safe(m.name)}</td>
+   <td>${Number(m.progress)||0}%</td>
+   <td>${safe(m.status||"-")}</td>
+   <td>${m.score==null?"-":safe(m.score)+"%"}</td>
+  </tr>
+ `).join("");
+}
+
+function rowsAssessments(items){
+ if(!Array.isArray(items)||!items.length){
+  return "<tr><td colspan='4'>No assessment data available.</td></tr>";
+ }
+
+ return items.map(a=>{
+  const maximum=Number(a.maximum)||100;
+  const score=Number(a.score)||0;
+  const percentage=maximum>0?(score/maximum*100):0;
+
+  return `
+   <tr>
+    <td>${safe(a.name)}</td>
+    <td>${safe(dateFormat(a.date))}</td>
+    <td>${score} / ${maximum}</td>
+    <td>${percentage.toFixed(1)}%</td>
+   </tr>
+  `;
+ }).join("");
+}
+
+async function loadDirectory(){
+ try{
+  const response=await fetch(DATA_INDEX,{cache:"no-store"});
+
+  if(!response.ok)throw new Error("Could not load student directory.");
+
+  const data=await response.json();
+  directory=data.students||[];
+
+  $("studentSelect").innerHTML=
+   '<option value="">Select a student</option>'+
+   directory.map((s,i)=>
+    `<option value="${i}">${safe(s.name)} · ${safe(s.id)}</option>`
+   ).join("");
+
+  $("message").textContent=
+   directory.length+" student records available.";
+
+ }catch(error){
+  $("studentSelect").innerHTML=
+   '<option value="">Unable to load students</option>';
+
+  $("message").innerHTML=
+   '<div class="error">'+safe(error.message)+
+   ' Check that students.json is available.</div>';
+ }
+}
+
+async function loadStudent(index){
+ hideDocuments();
+
+ if(index===""){
+  currentStudent=null;
+  currentFile=null;
+  $("dashboard").style.display="none";
+  $("studentId").value="";
+  updateButtons(false);
+  return;
+ }
+
+ const entry=directory[Number(index)];
+
+ if(!entry)return;
+
+ try{
+  $("message").textContent="Loading student record...";
+
+  const response=await fetch(
+   STUDENT_DIRECTORY+encodeURIComponent(entry.file),
+   {cache:"no-store"}
+  );
+
+  if(!response.ok)throw new Error("Student JSON file not found.");
+
+  const data=await response.json();
+
+  if(!data.student)throw new Error("Invalid student JSON format.");
+
+  currentStudent=data;
+  currentFile=entry.file;
+
+  renderDashboard(data);
+
+  $("studentId").value=data.student.id||entry.id;
+  $("dashboard").style.display="block";
+
+  updateButtons(true);
+
+  $("message").textContent="Student record loaded successfully.";
+
+ }catch(error){
+  currentStudent=null;
+  currentFile=null;
+  $("dashboard").style.display="none";
+  updateButtons(false);
+
+  $("message").innerHTML=
+   '<div class="error">'+safe(error.message)+'</div>';
+ }
+}
+
+function updateButtons(enabled){
+ $("reportBtn").disabled=!enabled;
+ $("certBtn").disabled=!enabled||
+  !currentStudent?.certificate?.eligible;
+ $("jsonBtn").disabled=!enabled;
+}
+
+function renderDashboard(data){
+ const s=data.student;
+ const r=data.report||{};
+ const a=r.attendance||{};
+ const p=r.performance||{};
+
+ const attendance=a.totalClasses>0?
+  (Number(a.attended)/Number(a.totalClasses)*100):0;
+
+ $("name").textContent=s.name||"-";
+ $("programme").textContent=s.programme||"-";
+ $("grade").textContent=s.grade||"-";
+ $("trainer").textContent=s.trainer||"-";
+ $("enrollment").textContent=dateFormat(s.enrollmentDate);
+ $("status").textContent=s.status||"-";
+
+ $("progressValue").textContent=(Number(r.overallProgress)||0)+"%";
+ $("averageScore").textContent=(Number(p.averageScore)||0)+"%";
+ $("attendance").textContent=attendance.toFixed(1)+"%";
+ $("gradeValue").textContent=p.grade||"-";
+
+ $("overallBar").style.width=
+  Math.min(100,Math.max(0,Number(r.overallProgress)||0))+"%";
+
+ $("modulesBody").innerHTML=rowsModules(r.modules);
+ $("assessmentBody").innerHTML=rowsAssessments(r.assessments);
+
+ $("strengths").innerHTML=listHTML(r.strengths);
+ $("improvements").innerHTML=listHTML(r.improvements);
+ $("remarks").textContent=r.trainerRemarks||"Not provided.";
+ $("nextSteps").innerHTML=listHTML(r.nextSteps);
+
+ const c=data.certificate||{};
+
+ $("certificateStatus").textContent=c.eligible?
+  "Eligible for certificate.":
+  "Certificate not currently authorised.";
+
+ $("certificateDetails").textContent=c.eligible?
+  "Certificate ID: "+(c.certificateId||"Not assigned"):
+  "Update the student's certificate eligibility in their JSON file.";
+}
+
+function populateReport(data){
+ const s=data.student;
+ const r=data.report||{};
+ const a=r.attendance||{};
+ const p=r.performance||{};
+
+ const attendance=a.totalClasses>0?
+  (Number(a.attended)/Number(a.totalClasses)*100):0;
+
+ $("reportPeriod").textContent=
+  (r.title||"Student Learning Progress Report")+" · "+
+  (r.period||"");
+
+ $("rName").textContent=s.name||"-";
+ $("rId").textContent=s.id||"-";
+ $("rGrade").textContent=s.grade||"-";
+ $("rProgramme").textContent=s.programme||"-";
+ $("rTrainer").textContent=s.trainer||"-";
+ $("rEnrollment").textContent=dateFormat(s.enrollmentDate);
+
+ $("rProgress").textContent=(Number(r.overallProgress)||0)+"%";
+ $("rAverage").textContent=(Number(p.averageScore)||0)+"%";
+ $("rAttendance").textContent=attendance.toFixed(1)+"%";
+ $("rGradeValue").textContent=p.grade||"-";
+
+ $("rModules").innerHTML=rowsModules(r.modules);
+ $("rAssessments").innerHTML=rowsAssessments(r.assessments);
+
+ $("rStrengths").innerHTML=listHTML(r.strengths);
+ $("rImprovements").innerHTML=listHTML(r.improvements);
+ $("rRemarks").textContent=r.trainerRemarks||"Not provided.";
+ $("rNextSteps").innerHTML=listHTML(r.nextSteps);
+
+ $("rFooter").textContent=
+  "Report generated: "+dateFormat(r.generatedDate);
+}
+
+function populateCertificate(data){
+ const s=data.student;
+ const c=data.certificate;
+
+ $("cTitle").textContent=c.title||"Monthly Mathematics Achievement Certificate";
+ $("cName").textContent=s.name||"";
+ $("cCourse").textContent=c.course||s.programme||"";
+ $("cLevel").textContent=c.level?"Learning Level: "+c.level:"";
+ $("cResult").textContent=c.result||"Successfully Completed";
+ $("cGrade").textContent=c.grade||"-";
+ $("cScore").textContent=c.score==null?"":" · Score: "+c.score+"%";
+ $("cDate").textContent=dateFormat(c.completionDate||c.issueDate);
+ $("cId").textContent=c.certificateId||"";
+ $("cEvaluator").textContent=c.evaluator||"";
+ $("cEvaluatorTitle").textContent=c.evaluatorTitle||"";
+}
+
+function hideDocuments(){
+ document.querySelectorAll(".document").forEach(el=>{
+  el.classList.remove("show","printing");
+ });
+}
+
+function showDocument(type){
+ if(!currentStudent)return;
+
+ hideDocuments();
+
+ if(type==="certificate"&&!currentStudent.certificate?.eligible){
+  $("message").textContent="This student is not eligible for certification.";
+  return;
+ }
+
+ if(type==="report"){
+  populateReport(currentStudent);
+  $("progressDocument").classList.add("show");
+  $("message").textContent="Progress report generated.";
+ }else{
+  populateCertificate(currentStudent);
+  $("certificateDocument").classList.add("show");
+  $("message").textContent="Certificate generated.";
+ }
+
+ window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+}
+
+function printDocument(type){
+ if(!currentStudent)return;
+
+ const id=type==="report"?
+  "progressDocument":"certificateDocument";
+
+ const element=$(id);
+
+ if(!element.classList.contains("show")){
+  showDocument(type);
+ }
+
+ if(type==="report")populateReport(currentStudent);
+ else populateCertificate(currentStudent);
+
+ hidePrintClasses();
+
+ element.classList.add("printing");
+
+ window.print();
+}
+
+function hidePrintClasses(){
+ document.querySelectorAll(".document").forEach(el=>{
+  el.classList.remove("printing");
+ });
+}
+
+window.addEventListener("afterprint",hidePrintClasses);
+
+function downloadStudentJSON(){
+ if(!currentStudent)return;
+
+ const blob=new Blob(
+  [JSON.stringify(currentStudent,null,2)],
+  {type:"application/json"}
+ );
+
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+
+ a.href=url;
+ a.download=currentFile||"student.json";
+ a.click();
+
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+$("studentSelect").addEventListener("change",e=>{
+ loadStudent(e.target.value);
+});
+
+$("reportBtn").addEventListener("click",()=>{
+ showDocument("report");
+ printDocument("report");
+});
+
+$("certBtn").addEventListener("click",()=>{
+ showDocument("certificate");
+ printDocument("certificate");
+});
+
+loadDirectory();
+</script>
+
+</body>
+</html>
+

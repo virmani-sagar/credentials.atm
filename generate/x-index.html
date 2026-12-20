@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate Generator | Any Time Mentor</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #142b4a;
+            --navy-dark: #0c1d34;
+            --blue: #245b91;
+            --gold: #c69b45;
+            --gold-light: #e8d5a5;
+            --background: #f3f5f8;
+            --border: #e3e8ef;
+            --text: #263449;
+            --muted: #718096;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        /* HEADER */
+
+        .topbar {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand img {
+            width: 165px;
+            max-height: 58px;
+            object-fit: contain;
+        }
+
+        .brand-divider {
+            width: 1px;
+            height: 38px;
+            background: var(--border);
+        }
+
+        .brand-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--navy);
+            line-height: 1.5;
+        }
+
+        .header-tag {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--blue);
+            background: #edf4fb;
+            padding: 9px 15px;
+            border-radius: 30px;
+        }
+
+        /* PAGE */
+
+        .page-container {
+            max-width: 1440px;
+            margin: 38px auto;
+            padding: 0 28px;
+        }
+
+        .page-heading {
+            margin-bottom: 28px;
+        }
+
+        .page-heading .eyebrow {
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .page-heading h1 {
+            color: var(--navy);
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* WORKSPACE */
+
+        .workspace {
+            display: grid;
+            grid-template-columns: 350px minmax(0, 1fr);
+            gap: 26px;
+            align-items: start;
+        }
+
+        .panel {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            padding: 20px 22px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .panel-header h2 {
+            font-size: 16px;
+            color: var(--navy);
+            margin-bottom: 5px;
+        }
+
+        .panel-header p {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .form-content {
+            padding: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #41516a;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            border: 1px solid #dce3eb;
+            background: #fff;
+            border-radius: 7px;
+            padding: 12px 13px;
+            font-family: inherit;
+            font-size: 13px;
+            color: var(--text);
+            outline: none;
+            transition: border .2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--blue);
+        }
+
+        .form-group textarea {
+            min-height: 85px;
+            resize: vertical;
+        }
+
+        .form-hint {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 6px;
+        }
+
+        .form-divider {
+            border: 0;
+            border-top: 1px solid var(--border);
+            margin: 22px 0;
+        }
+
+        /* BUTTONS */
+
+        .button {
+            border: 0;
+            border-radius: 7px;
+            padding: 12px 17px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .button-primary {
+            background: var(--navy);
+            color: white;
+        }
+
+        .button-primary:hover {
+            background: var(--blue);
+        }
+
+        .button-secondary {
+            background: #edf2f7;
+            color: var(--navy);
+        }
+
+        .button-secondary:hover {
+            background: #e1e8f0;
+        }
+
+        .button-gold {
+            background: var(--gold);
+            color: #fff;
+        }
+
+        .button-gold:hover {
+            background: #ae8435;
+        }
+
+        .button-full {
+            width: 100%;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .action-buttons button {
+            flex: 1;
+        }
+
+        /* PREVIEW */
+
+        .preview-panel {
+            min-width: 0;
+        }
+
+        .preview-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 17px 20px;
+            border-bottom: 1px solid var(--border);
+            background: white;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .preview-toolbar h2 {
+            font-size: 15px;
+            color: var(--navy);
+        }
+
+        .preview-toolbar span {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .preview-area {
+            background: #e8edf3;
+            padding: 28px;
+            border: 1px solid var(--border);
+            border-top: 0;
+            border-radius: 0 0 12px 12px;
+            overflow: auto;
+        }
+
+        /* CERTIFICATE */
+
+        .certificate {
+            position: relative;
+            width: 100%;
+            max-width: 1050px;
+            min-height: 700px;
+            margin: 0 auto;
+            padding: 42px;
+            background: #fff;
+            box-shadow: 0 12px 35px rgba(18, 39, 65, .12);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .certificate::before {
+            content: "";
+            position: absolute;
+            inset: 13px;
+            border: 2px solid var(--gold);
+            pointer-events: none;
+        }
+
+        .certificate::after {
+            content: "";
+            position: absolute;
+            inset: 21px;
+            border: 1px solid var(--gold-light);
+            pointer-events: none;
+        }
+
+        .certificate-inner {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            min-height: 610px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .certificate-logo {
+            width: 190px;
+            height: 75px;
+            object-fit: contain;
+            margin-bottom: 12px;
+        }
+
+        .certificate-brand {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--navy);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .certificate-rule {
+            width: 110px;
+            height: 2px;
+            background: var(--gold);
+            margin: 18px auto 23px;
+        }
+
+        .certificate-kicker {
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: var(--gold);
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .certificate-title {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(35px, 5vw, 55px);
+            color: var(--navy);
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .certificate-intro {
+            font-size: 14px;
+            color: #68778a;
+            margin-bottom: 12px;
+        }
+
+        .student-name {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(28px, 4vw, 40px);
+            color: var(--blue);
+            font-weight: 600;
+            padding: 0 10px 9px;
+            border-bottom: 1px solid var(--gold-light);
+            min-width: 55%;
+            margin-bottom: 17px;
+            overflow-wrap: anywhere;
+        }
+
+        .certificate-description {
+            font-size: 14px;
+            color: #526176;
+            line-height: 1.8;
+            max-width: 700px;
+        }
+
+        .course-name {
+            font-family: "Playfair Display", serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--navy);
+            margin: 13px 0;
+        }
+
+        .certificate-date {
+            font-size: 13px;
+            color: #68778a;
+            margin-top: 12px;
+        }
+
+        .certificate-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            width: 85%;
+            margin-top: auto;
+            padding-top: 35px;
+            gap: 30px;
+        }
+
+        .certificate-signature {
+            width: 210px;
+            text-align: center;
+        }
+
+        .signature-line {
+            border-top: 1px solid #9ba8b7;
+            padding-top: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .signature-role {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .certificate-seal {
+            width: 86px;
+            height: 86px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            line-height: 1.5;
+            outline: 1px dashed var(--gold-light);
+            outline-offset: -7px;
+        }
+
+        .certificate-id {
+            position: absolute;
+            bottom: 20px;
+            right: 38px;
+            font-size: 9px;
+            color: #8995a4;
+            z-index: 2;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 24px;
+            font-size: 11px;
+            color: #8491a1;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1000px) {
+            .workspace {
+                grid-template-columns: 1fr;
+            }
+
+            .form-content {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0 18px;
+            }
+
+            .form-divider {
+                grid-column: 1 / -1;
+            }
+
+            .action-buttons {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .topbar {
+                padding: 13px 18px;
+            }
+
+            .brand img {
+                width: 125px;
+            }
+
+            .brand-label,
+            .brand-divider {
+                display: none;
+            }
+
+            .page-container {
+                margin: 25px auto;
+                padding: 0 14px;
+            }
+
+            .page-heading h1 {
+                font-size: 24px;
+            }
+
+            .form-content {
+                display: block;
+            }
+
+            .preview-area {
+                padding: 12px;
+            }
+
+            .certificate {
+                min-height: 580px;
+                padding: 35px 25px;
+            }
+
+            .certificate-inner {
+                min-height: 510px;
+            }
+
+            .certificate-logo {
+                width: 145px;
+                height: 60px;
+            }
+
+            .certificate-bottom {
+                width: 95%;
+                gap: 10px;
+            }
+
+            .certificate-signature {
+                width: 130px;
+            }
+
+            .certificate-seal {
+                width: 65px;
+                height: 65px;
+                font-size: 8px;
+            }
+        }
+
+        /* PRINT */
+
+        @media print {
+            @page {
+                size: A4 landscape;
+                margin: 0;
+            }
+
+            html,
+            body {
+                width: 297mm;
+                height: 210mm;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: white !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            body * {
+                visibility: hidden;
+            }
+
+            #certificate,
+            #certificate * {
+                visibility: visible;
+            }
+
+            #certificate {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 297mm;
+                height: 210mm;
+                max-width: none;
+                min-height: 0;
+                margin: 0;
+                padding: 12mm;
+                box-shadow: none;
+                page-break-after: avoid;
+            }
+
+            .certificate-inner {
+                min-height: 100%;
+            }
+
+            .certificate::before {
+                inset: 4mm;
+            }
+
+            .certificate::after {
+                inset: 7mm;
+            }
+
+            .certificate-logo {
+                width: 48mm;
+                height: 18mm;
+            }
+
+            .certificate-title {
+                font-size: 40pt;
+            }
+
+            .student-name {
+                font-size: 30pt;
+            }
+
+            .course-name {
+                font-size: 20pt;
+            }
+
+            .certificate-bottom {
+                margin-top: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <img
+                src="https://anytimementorr.com/wp-content/uploads/2023/08/upscalemedia-transformed-e1748259336394.jpeg"
+                alt="Any Time Mentor"
+            >
+
+            <div class="brand-divider"></div>
+
+            <div class="brand-label">
+                Certificate Management<br>
+                Any Time Mentor
+            </div>
+        </div>
+
+        <div class="header-tag">ADMIN TOOL</div>
+    </header>
+
+    <main class="page-container">
+
+        <section class="page-heading">
+            <div class="eyebrow">Academic Administration</div>
+            <h1>Certificate Generator</h1>
+            <p>Create, preview and print professional student certificates.</p>
+        </section>
+
+        <section class="workspace">
+
+            <!-- CERTIFICATE DETAILS -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h2>Certificate Details</h2>
+                    <p>Enter the information to generate a certificate.</p>
+                </div>
+
+                <div class="form-content">
+
+                    <div class="form-group">
+                        <label for="studentNameInput">Student Name</label>
+                        <input
+                            type="text"
+                            id="studentNameInput"
+                            placeholder="Enter student's full name"
+                            value="Student Name"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="courseInput">Course / Programme</label>
+                        <input
+                            type="text"
+                            id="courseInput"
+                            placeholder="Enter course name"
+                            value="Applied Generative AI & Intelligent Automation"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="certificateType">Certificate Type</label>
+                        <select id="certificateType">
+                            <option value="Certificate of Completion">Certificate of Completion</option>
+                            <option value="Certificate of Achievement">Certificate of Achievement</option>
+                            <option value="Certificate of Participation">Certificate of Participation</option>
+                            <option value="Professional Certification">Professional Certification</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gradeInput">Grade / Result</label>
+                        <input
+                            type="text"
+                            id="gradeInput"
+                            placeholder="e.g. Distinction, A, Pass"
+                            value="Distinction"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="issueDateInput">Issue Date</label>
+                        <input type="date" id="issueDateInput">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="credentialInput">Credential ID</label>
+                        <input
+                            type="text"
+                            id="credentialInput"
+                            placeholder="Enter credential ID"
+                            value="ATM-CERT-2026-001"
+                        >
+                    </div>
+
+                    <hr class="form-divider">
+
+                    <div class="form-group">
+                        <label for="signatoryInput">Authorised Signatory</label>
+                        <input
+                            type="text"
+                            id="signatoryInput"
+                            value="Authorised Signatory"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="designationInput">Designation</label>
+                        <input
+                            type="text"
+                            id="designationInput"
+                            value="Academic Department"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="descriptionInput">Certificate Description</label>
+                        <textarea id="descriptionInput">has successfully completed the prescribed learning programme and demonstrated the required knowledge and practical understanding.</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="logoInput">Logo URL</label>
+                        <input
+                            type="url"
+                            id="logoInput"
+                            value="https://anytimementorr.com/wp-content/uploads/2023/08/upscalemedia-transformed-e1748259336394.jpeg"
+                        >
+                        <div class="form-hint">
+                            Replace this URL whenever you update your logo.
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button
+                            class="button button-primary"
+                            onclick="updateCertificate()"
+                        >
+                            Update Preview
+                        </button>
+
+                        <button
+                            class="button button-secondary"
+                            onclick="resetForm()"
+                        >
+                            Reset
+                        </button>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button
+                            class="button button-gold button-full"
+                            onclick="printCertificate()"
+                        >
+                            Print / Save as PDF
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- CERTIFICATE PREVIEW -->
+
+            <div class="preview-panel">
+
+                <div class="preview-toolbar">
+                    <div>
+                        <h2>Certificate Preview</h2>
+                        <span>Live document preview</span>
+                    </div>
+
+                    <span>A4 · Landscape</span>
+                </div>
+
+                <div class="preview-area">
+
+                    <article class="certificate" id="certificate">
+
+                        <div class="certificate-inner">
+
+                            <img
+                                id="certificateLogo"
+                                class="certificate-logo"
+                                src="https://anytimementorr.com/wp-content/uploads/2023/08/upscalemedia-transformed-e1748259336394.jpeg"
+                                alt="Any Time Mentor Logo"
+                            >
+
+                            <div class="certificate-brand">
+                                ANY TIME MENTOR
+                            </div>
+
+                            <div class="certificate-rule"></div>
+
+                            <div class="certificate-kicker">
+                                Official Recognition
+                            </div>
+
+                            <h1 class="certificate-title" id="previewType">
+                                Certificate of Completion
+                            </h1>
+
+                            <p class="certificate-intro">
+                                This certificate is proudly presented to
+                            </p>
+
+                            <h2 class="student-name" id="previewStudent">
+                                Student Name
+                            </h2>
+
+                            <p class="certificate-description" id="previewDescription">
+                                has successfully completed the prescribed learning programme and demonstrated the required knowledge and practical understanding.
+                            </p>
+
+                            <div class="course-name" id="previewCourse">
+                                Applied Generative AI & Intelligent Automation
+                            </div>
+
+                            <p class="certificate-description">
+                                Result: <strong id="previewGrade">Distinction</strong>
+                            </p>
+
+                            <p class="certificate-date">
+                                Issued on <strong id="previewDate">20 December 2026</strong>
+                            </p>
+
+                            <div class="certificate-bottom">
+
+                                <div class="certificate-signature">
+                                    <div class="signature-line" id="previewSignatory">
+                                        Authorised Signatory
+                                    </div>
+                                    <div class="signature-role" id="previewDesignation">
+                                        Academic Department
+                                    </div>
+                                </div>
+
+                                <div class="certificate-seal">
+                                    VERIFIED<br>
+                                    ATM<br>
+                                    CERTIFIED
+                                </div>
+
+                                <div class="certificate-signature">
+                                    <div class="signature-line">
+                                        ANY TIME MENTOR
+                                    </div>
+                                    <div class="signature-role">
+                                        Issuing Organisation
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="certificate-id">
+                            Credential ID: <span id="previewCredential">ATM-CERT-2026-001</span>
+                        </div>
+
+                    </article>
+
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        © <span id="currentYear"></span> Any Time Mentor. All rights reserved.
+    </footer>
+
+    <script>
+        const logoDefault =
+            "https://anytimementorr.com/wp-content/uploads/2023/08/upscalemedia-transformed-e1748259336394.jpeg";
+
+        const fields = [
+            "studentNameInput",
+            "courseInput",
+            "certificateType",
+            "gradeInput",
+            "issueDateInput",
+            "credentialInput",
+            "signatoryInput",
+            "designationInput",
+            "descriptionInput",
+            "logoInput"
+        ];
+
+        function getValue(id) {
+            return document.getElementById(id).value.trim();
+        }
+
+        function setText(id, value) {
+            document.getElementById(id).textContent = value || "";
+        }
+
+        function updateCertificate() {
+
+            const student = getValue("studentNameInput");
+            const course = getValue("courseInput");
+            const type = getValue("certificateType");
+            const grade = getValue("gradeInput");
+            const issueDate = getValue("issueDateInput");
+            const credential = getValue("credentialInput");
+            const signatory = getValue("signatoryInput");
+            const designation = getValue("designationInput");
+            const description = getValue("descriptionInput");
+            const logo = getValue("logoInput");
+
+            if (!student || !course) {
+                alert("Please enter the student name and course name.");
+                return;
+            }
+
+            setText("previewStudent", student);
+            setText("previewCourse", course);
+            setText("previewType", type);
+            setText("previewGrade", grade || "Not specified");
+            setText("previewCredential", credential || "Not assigned");
+            setText("previewSignatory", signatory || "Authorised Signatory");
+            setText("previewDesignation", designation || "Academic Department");
+            setText("previewDescription", description);
+
+            if (issueDate) {
+                const date = new Date(issueDate + "T00:00:00");
+                setText(
+                    "previewDate",
+                    date.toLocaleDateString("en-IN", {
+                        day: "2-digit",
+                        month: "long",
+                        year: "numeric"
+                    })
+                );
+            } else {
+                setText("previewDate", "Not specified");
+            }
+
+            document.getElementById("certificateLogo").src =
+                logo || logoDefault;
+        }
+
+        function printCertificate() {
+            updateCertificate();
+            window.print();
+        }
+
+        function resetForm() {
+            if (!confirm("Reset all certificate details?")) return;
+
+            document.getElementById("studentNameInput").value = "";
+            document.getElementById("courseInput").value = "";
+            document.getElementById("certificateType").selectedIndex = 0;
+            document.getElementById("gradeInput").value = "";
+            document.getElementById("issueDateInput").value = "";
+            document.getElementById("credentialInput").value = "";
+            document.getElementById("signatoryInput").value = "";
+            document.getElementById("designationInput").value = "";
+            document.getElementById("descriptionInput").value = "";
+            document.getElementById("logoInput").value = logoDefault;
+
+            updateCertificate();
+        }
+
+        // Set today's date by default.
+        document.getElementById("issueDateInput").value =
+            new Date().toISOString().split("T")[0];
+
+        // Update preview automatically when form values change.
+        fields.forEach(id => {
+            document.getElementById(id).addEventListener("input", updateCertificate);
+            document.getElementById(id).addEventListener("change", updateCertificate);
+        });
+
+        document.getElementById("currentYear").textContent =
+            new Date().getFullYear();
+
+        updateCertificate();
+    </script>
+
+</body>
+</html>

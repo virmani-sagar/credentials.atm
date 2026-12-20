@@ -1,0 +1,75 @@
+
+{
+  "student": {
+    "id": "OED-ATM-PH-101",
+    "name": "Student One",
+    "grade": "A+",
+    "school": "Sample School",
+    "enrollmentDate": "2026-11-01",
+    "programme": "Mathematics Learning Programme",
+    "courseLevel": "Intermediate",
+    "trainer": "Sample Trainer",
+    "status": "Active"
+  },
+  "report": {
+    "title": "Student Learning Progress Report",
+    "period": "November 2026",
+    "generatedDate": "2026-12-12",
+    "overallProgress": 100,
+    "attendance": {
+      "totalClasses": 11,
+      "attended": 11,
+      "missed": 0
+    },
+    "performance": {
+      "averageScore": 100,
+      "grade": "A+",
+      "rating": "Outstanding"
+    },
+    "modules": [
+      {
+        "name": "Solving Linear Inequalities",
+        "progress": 100,
+        "status": "Completed",
+        "score": 100
+      }
+    ],
+    "assessments": [
+      {
+        "name": "Solving Linear Inequalities Worksheet",
+        "date": "2026-11-26",
+        "score": 10,
+        "maximum": 10
+      }
+    ],
+    "strengths": [
+      "Accurate distribution of negative signs across parentheses",
+      "Proper clearing of fractions using least common denominators",
+      "Consistent reversal of inequality signs when multiplying or dividing by negative numbers",
+      "Strong command of compound double-sided inequalities"
+    ],
+    "improvements": [
+      "Maintain sequential numbering and column alignment when presenting final solutions"
+    ],
+    "trainerRemarks": "Student One achieved a perfect 10/10 (100%) on the Solving Linear Inequalities evaluation with 100% attendance (11/11 classes) in November 2026. All single-variable, fractional, and compound inequalities were solved accurately.",
+    "nextSteps": [
+      "Progress to graphing linear inequalities on number lines and coordinate planes",
+      "Practice systems of linear inequalities and word problem applications"
+    ]
+  },
+  "certificate": {
+    "eligible": true,
+    "certificateId": "ATM-PH-2026-101",
+    "title": "Monthly Mathematics Achievement Certificate",
+    "course": "Mathematics Learning Programme",
+    "level": "Intermediate",
+    "result": "Passed with Distinction",
+    "grade": "A+",
+    "score": 100,
+    "completionDate": "2026-11-26",
+    "issueDate": "2026-12-12",
+    "evaluator": "Sample Trainer",
+    "evaluatorTitle": "Academic Evaluator"
+  }
+}
+

@@ -1,0 +1,106 @@
+
+{
+  "student": {
+    "id": "OEL-MATH-001",
+    "name": "Amosh Kumar Rohit",
+    "grade": "Grade 8",
+    "school": "",
+    "enrollmentDate": "2026-09-01",
+    "programme": "Mathematics Learning Programme",
+    "courseLevel": "Intermediate",
+    "trainer": "Saksham Virmani",
+    "status": "Active"
+  },
+  "report": {
+    "title": "Student Learning Progress Report",
+    "period": "December 2026",
+    "generatedDate": "2026-12-12",
+    "overallProgress": 85,
+    "attendance": {
+      "totalClasses": 24,
+      "attended": 22,
+      "missed": 2
+    },
+    "performance": {
+      "averageScore": 89,
+      "grade": "A",
+      "rating": "Excellent"
+    },
+    "modules": [
+      {
+        "name": "Number Systems",
+        "progress": 100,
+        "status": "Completed",
+        "score": 92
+      },
+      {
+        "name": "Algebra",
+        "progress": 90,
+        "status": "In Progress",
+        "score": 88
+      },
+      {
+        "name": "Geometry",
+        "progress": 80,
+        "status": "In Progress",
+        "score": 85
+      },
+      {
+        "name": "Statistics",
+        "progress": 70,
+        "status": "In Progress",
+        "score": 90
+      }
+    ],
+    "assessments": [
+      {
+        "name": "Assessment 1",
+        "date": "2026-10-15",
+        "score": 85,
+        "maximum": 100
+      },
+      {
+        "name": "Assessment 2",
+        "date": "2026-11-15",
+        "score": 89,
+        "maximum": 100
+      },
+      {
+        "name": "Assessment 3",
+        "date": "2026-12-05",
+        "score": 93,
+        "maximum": 100
+      }
+    ],
+    "strengths": [
+      "Strong mathematical reasoning",
+      "Good understanding of number systems",
+      "Consistent improvement in problem solving"
+    ],
+    "improvements": [
+      "Practise advanced algebra problems",
+      "Improve speed in timed assessments"
+    ],
+    "trainerRemarks": "The student has demonstrated excellent progress and a consistent learning attitude. Continued practice with advanced problems is recommended.",
+    "nextSteps": [
+      "Complete the remaining Algebra modules",
+      "Practice advanced geometry",
+      "Prepare for the final assessment"
+    ]
+  },
+  "certificate": {
+    "eligible": true,
+    "certificateId": "OEL-MATH-2026-001",
+    "title": "Certificate of Achievement",
+    "course": "Mathematics Learning Programme",
+    "level": "Intermediate",
+    "result": "Passed with Distinction",
+    "grade": "A",
+    "score": 89,
+    "completionDate": "2026-12-12",
+    "issueDate": "2026-12-12",
+    "evaluator": "Saksham Virmani",
+    "evaluatorTitle": "Lead Technical Evaluator"
+  }
+}
+
